@@ -1,0 +1,30 @@
+header{
+  background-color: azure;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  h1{
+    font-weight: 500;
+    font-size: 1.5rem;
+  }
+}
+
+.navHeader {
+  display: flex;
+    gap: 15px;
+  a{
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    padding: 12px;
+    transition: 0.2s;
+  }
+}
+
+.navHeader a:hover{
+    color: blueviolet;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: .5rem;
+  }
