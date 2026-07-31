@@ -8,7 +8,7 @@ export function Header(){
         <h1>QR GENERATOR PRO</h1>
         <nav className={styles.navHeader}>
           <NavLink to="/">Generator</NavLink>
-          <NavLink to="/codes">My Codes</NavLink>
+          <NavLink to="/mycodes">My Codes</NavLink>
           <NavLink to="/templates">Templates</NavLink>
         </nav>
       </header>

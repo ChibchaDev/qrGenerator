@@ -6,6 +6,7 @@ import './App.css'
 
 
 const QrGenerator = lazy(() => import('./pages/Generator.jsx'))
+const MyCodes = lazy(() => import('./pages/MyCodes.jsx'))
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<QrGenerator />} />
+        <Route path="/mycodes" element={<MyCodes />} />
       </Routes>
       <Footer/>
     </>
