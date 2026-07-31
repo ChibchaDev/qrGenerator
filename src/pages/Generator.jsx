@@ -1,12 +1,45 @@
 import { useState } from "react";
 import styles from './Generator.module.css'
+import QrPreview from "../components/QrPreview.jsx";
 
 const sizes = [128, 256, 512, 1024];
 export default function QrGenerator() {
-    const [size, setSize] = useState(200);
+    const [text, setText] = useState("");
+    
     const [index, setIndex] = useState(1);
-    const [foreground, setForeground] = useState(1);
-    const [background, setBackground] = useState(1);
+    const [foreground, setForeground] = useState('#000000');
+    const [background, setBackground] = useState('#ffffff');
+    const [logo, setLogo] = useState(null);
+    const [isDragging, setIsDragging] = useState(false);
+    const [errorCorrection, setErrorCorrection] = useState("M");
+
+    const handleDragOver = (e) => {
+      e.preventDefault();
+      setIsDragging(true);
+    };
+
+    const handleDragLeave = () => {
+      setIsDragging(false);
+    };
+
+    const handleDrop = (e) => {
+      e.preventDefault();
+      setIsDragging(false);
+
+      const file = e.dataTransfer.files[0];
+
+      if (file && file.type.startsWith("image/")) {
+        setLogo(file);
+      }
+    };
+
+    const handleFileChange = (e) => {
+      const file = e.target.files[0];
+
+      if (file) {
+        setLogo(file);
+      }
+    };
     
     return(
          <main className={styles.container}>
@@ -15,7 +48,12 @@ export default function QrGenerator() {
           <p>Customnize your QR code parameters.</p>
 
           <h3>Content (Text or URL)</h3>
-          <input type="url" placeholder='www.ejemplo.com' name="text" id="" />
+          <input 
+            type="url" 
+            placeholder='www.ejemplo.com' 
+            name="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)} />
         
             <div className={styles.titleSlider}>
                 <h3>Size</h3>
@@ -33,10 +71,21 @@ export default function QrGenerator() {
             />
 
           <h3>Error Correction Level</h3>
-          <button className={styles.buttonLevel}>L</button>
-          <button className={styles.buttonLevel}>M</button>
-          <button className={styles.buttonLevel}>Q</button>
-          <button className={styles.buttonLevel}>H</button>
+          <div className={styles.containerButtonLevel}> 
+            {["L", "M", "Q", "H"].map((level) => (
+              <button
+                key={level}
+                onClick={() => setErrorCorrection(level)}
+                className={
+                  errorCorrection === level
+                    ? styles.buttonLevelActive
+                    : styles.buttonLevel
+                }
+              >
+                {level}
+              </button>
+            ))}           
+          </div>
 
             <div className={styles.qrColor}>
 
@@ -67,23 +116,61 @@ export default function QrGenerator() {
                     className={styles.colorPicker}
                 />
 
-                <span>{foreground}</span>
+                <span>{background}</span>
             </div>
           </div>
           </div>
 
           <h3>Center Logo</h3>
-          <input type="file" src="" alt="" />
+          <div
+            className={`${styles.dropZone} ${isDragging ? styles.active : ""}`}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+          >
+            <input
+              type="file"
+              id="logo"
+              accept="image/*"
+              onChange={handleFileChange}
+              hidden
+            />
+
+            <label htmlFor="logo">
+              {logo ? (
+                <>
+                  <img
+                    src={URL.createObjectURL(logo)}
+                    alt="Logo"
+                    className={styles.preview}
+                  />
+                  <p>{logo.name}</p>
+                </>
+              ) : (
+                <>
+                  <h3>📁 Drag & drop</h3>
+                  <p>or click to upload</p>
+                </>
+              )}
+            </label>
+          </div>
 
         </section>
         <section className={styles.qrPreview}>
           <header>
-            <img src="src/assets/hero.png" alt="" />
+            <QrPreview 
+              text={text}
+              size={sizes[index]}
+              foreground={foreground}
+              background={background}
+              logo={logo}
+              errorCorrection={errorCorrection}
+            />
           </header>
-          <footer>
-            <button>PNG</button>
-            <button>SVG</button>
-            <button>Download PDF</button>
+          <footer className={styles.containerButtonDownload}>
+            <button className={styles.buttonDownload}>PNG</button>
+            <button className={styles.buttonDownload}>SVG</button>
+            <button className={styles.buttonDownload}>Download PDF</button>
           </footer>
         </section>
       </main>
