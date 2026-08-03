@@ -1,17 +1,53 @@
 import { useState } from "react";
 import styles from './Generator.module.css'
 import QrPreview from "../components/QrPreview.jsx";
+import { saveQr } from "../utils/localStorage";
+import { fileToBase64 } from "../utils/fileToBase64";
 
 const sizes = [128, 256, 512, 1024];
 export default function QrGenerator() {
     const [text, setText] = useState("");
-    
+    const [qrActions, setQrActions] = useState(null);
     const [index, setIndex] = useState(1);
     const [foreground, setForeground] = useState('#000000');
     const [background, setBackground] = useState('#ffffff');
     const [logo, setLogo] = useState(null);
     const [isDragging, setIsDragging] = useState(false);
     const [errorCorrection, setErrorCorrection] = useState("M");
+
+    const [message, setMessage] = useState("");
+
+    const handleSave = async () => {
+      if (!text.trim()) {
+        setMessage("Please enter a URL or text.");
+        return;
+      }
+
+      const logoBase64 = logo ? await fileToBase64(logo) : null;
+
+      const canvas = document.querySelector("canvas");
+      if (!canvas) return;
+
+      const preview = canvas.toDataURL("image/png");
+
+      saveQr({
+        id: crypto.randomUUID(),
+        text,
+        size: sizes[index],
+        foreground,
+        background,
+        errorCorrection,
+        logo: logoBase64,
+        preview,
+        createdAt: new Date().toISOString(),
+      });
+
+      setMessage("QR saved successfully.");
+
+      setTimeout(() => {
+          setMessage("");
+        }, 3000);
+    };
 
     const handleDragOver = (e) => {
       e.preventDefault();
@@ -165,12 +201,31 @@ export default function QrGenerator() {
               background={background}
               logo={logo}
               errorCorrection={errorCorrection}
+              onReady={setQrActions}
             />
           </header>
           <footer className={styles.containerButtonDownload}>
-            <button className={styles.buttonDownload}>PNG</button>
-            <button className={styles.buttonDownload}>SVG</button>
-            <button className={styles.buttonDownload}>Download PDF</button>
+            <button className={styles.buttonDownload} onClick={handleSave}>Save</button>
+            {message && <p className={styles.message}>{message}</p>}
+
+            <button 
+              className={styles.buttonDownload} 
+              onClick={() => qrActions?.downloadPNG()}
+            >
+                PNG
+            </button>
+            <button 
+              className={styles.buttonDownload} 
+              onClick={() => qrActions?.downloadSVG()}
+            >
+              SVG
+            </button>
+            <button 
+              className={styles.buttonDownload} 
+              onClick={() => qrActions?.downloadPDF()}
+            >
+              Download PDF
+            </button>
           </footer>
         </section>
       </main>

@@ -288,6 +288,12 @@ input[type="url"]::placeholder {
   border-radius: .2rem;
 }
 
+.message {
+  color: #16a34a;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
 
 
 @media (max-width: 1024px) {

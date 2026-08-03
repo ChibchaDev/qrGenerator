@@ -1,20 +1,6 @@
 import { useEffect, useRef } from "react";
 import QRCodeStyling from "qr-code-styling";
 
-const qrCode = new QRCodeStyling({
-  width: 256,
-  height: 256,
-  data: "",
-  image: "",
-  dotsOptions: {
-    color: "#000000",
-    type: "rounded",
-  },
-  backgroundOptions: {
-    color: "#ffffff",
-  },
-});
-
 export default function QrPreview({
     text,
     size,
@@ -22,17 +8,55 @@ export default function QrPreview({
     background,
     logo,
     errorCorrection,
+    onReady,
 }){
     const qrRef = useRef(null);
 
+    const qrCode = useRef(
+        new QRCodeStyling({
+        width: 256,
+        height: 256,
+        data: "",
+        image: "",
+        dotsOptions: {
+            color: "#000000",
+            type: "rounded",
+        },
+        backgroundOptions: {
+            color: "#ffffff",
+        },
+        })
+    );
+
     useEffect(() =>{
         if (qrRef.current && qrRef.current.childNodes.length === 0){
-            qrCode.append(qrRef.current);
+            qrCode.current.append(qrRef.current);
         }
+
+        onReady({
+        downloadPNG: () => {
+            qrCode.current.download({
+            name: "qr-code",
+            extension: "png",
+            });
+        },
+
+        downloadSVG: () => {
+            qrCode.current.download({
+            name: "qr-code",
+            extension: "svg",
+            });
+        },
+
+        downloadPDF: () => {
+            // aquí después agregas la lógica del PDF
+            console.log("PDF");
+        },
+        });
     }, []);
 
     useEffect(() =>{
-        qrCode.update({
+        qrCode.current.update({
             width: size,
             height: size,
             data: text || "https://ejemplo.com",
