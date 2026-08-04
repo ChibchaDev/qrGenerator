@@ -24,7 +24,7 @@ header{
 }
 
 .navHeader a:hover{
-    color: blueviolet;
+    color: rgba(37, 99, 235, 1);
     background-color: rgba(0, 0, 0, 0.1);
     border-radius: .5rem;
   }

@@ -1,0 +1,84 @@
+.headerMyCodes{
+    header{
+        background-color: rgba(249, 249, 255, 1);
+    }
+
+    p{
+        color: rgba(67, 70, 85, 1);
+    }
+
+    a{
+        svg{
+        margin: 0 .3rem;
+        }
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        background-color: rgba(37, 99, 235, 1);
+        color: white;
+        text-decoration-line: none;
+        padding: .5rem;
+        border-radius: .3rem;
+    }
+}
+
+.codesInformation{
+    svg{
+        background-color: rgba(230, 237, 250, 1);
+        color: rgba(37, 99, 235, 1);
+        padding: .2rem;
+        border-radius: .3rem;
+        margin: 0 .3rem;
+    }
+    p{
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        border: 1.5px solid rgba(195, 198, 215, 1);
+        margin: 1rem;
+        background-color: white;
+        border-radius: .3rem;
+    }
+    
+}
+
+.containerTable{
+    padding: 1rem 1rem 0;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse; /* Une los bordes */
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+}
+
+.tabla th,
+.tabla td {
+  
+  padding: 12px;
+  text-align: left;
+}
+
+.tabla th {
+  background-color: rgba(240, 243, 255, 1);
+  color: rgba(67, 70, 85, 1);
+  border: 1px solid #ddd;
+  
+}
+
+.tabla tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.tabla tr:hover {
+  background-color: #ddd;
+}
+
+.buttonActions{
+    background: transparent;
+    border: none;
+    color: black;
+    margin: .5rem;
+    cursor: pointer;
+}
