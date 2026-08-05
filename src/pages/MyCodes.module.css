@@ -6,11 +6,11 @@
     p{
         color: rgba(67, 70, 85, 1);
     }
+    svg{
+        margin: 0 .3rem;
+    }
 
     a{
-        svg{
-        margin: 0 .3rem;
-        }
         display: flex;
         justify-content: center;
         align-content: center;
@@ -48,9 +48,10 @@
 
 .tabla {
   width: 100%;
-  border-collapse: collapse; /* Une los bordes */
+  
   font-family: Arial, sans-serif;
   border: 1px solid #ddd;
+  border-collapse: collapse; /* Une los bordes */
 }
 
 .tabla th,
@@ -64,7 +65,7 @@
   background-color: rgba(240, 243, 255, 1);
   color: rgba(67, 70, 85, 1);
   border: 1px solid #ddd;
-  
+
 }
 
 .tabla tr:nth-child(even) {

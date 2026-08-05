@@ -3,6 +3,8 @@ import styles from './Generator.module.css'
 import QrPreview from "../components/QrPreview.jsx";
 import { saveQr } from "../utils/localStorage";
 import { fileToBase64 } from "../utils/fileToBase64";
+import { useEffect } from "react";
+import { getTemplate, removeTemplate } from "../utils/templateStorage.js";
 
 const sizes = [128, 256, 512, 1024];
 export default function QrGenerator() {
@@ -16,6 +18,27 @@ export default function QrGenerator() {
     const [errorCorrection, setErrorCorrection] = useState("M");
 
     const [message, setMessage] = useState("");
+
+
+    useEffect(() => {
+      const template = getTemplate();
+
+      if(!template) return;
+
+      setForeground(template.foreground);
+      setBackground(template.background);
+      setErrorCorrection(template.errorCorrection);
+      setLogo(template.logo);
+
+      const newIndex = sizes.indexOf(template.width);
+
+      if(newIndex !== -1){
+        setIndex(newIndex);
+      }
+
+      removeTemplate();
+
+    }, []);
 
     const handleSave = async () => {
       if (!text.trim()) {

@@ -11,6 +11,7 @@ export default function QrPreview({
     onReady,
 }){
     const qrRef = useRef(null);
+    const logoUrl = useRef(null);
 
     const qrCode = useRef(
         new QRCodeStyling({
@@ -56,11 +57,20 @@ export default function QrPreview({
     }, []);
 
     useEffect(() =>{
+
+        if (logoUrl.current) {
+        URL.revokeObjectURL(logoUrl.current);
+        }
+
+        logoUrl.current = logo
+            ? URL.createObjectURL(logo)
+            : "";
+
         qrCode.current.update({
             width: size,
             height: size,
             data: text || "https://ejemplo.com",
-            image: logo ? URL.createObjectURL(logo) : "",
+            image: logoUrl.current,
             qrOptions: {
                 errorCorrectionLevel: errorCorrection,
             },
